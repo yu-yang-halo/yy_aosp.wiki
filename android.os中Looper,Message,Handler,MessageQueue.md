@@ -12,4 +12,4 @@ Looper中的关键对象ThreadLocal<Looper> sThreadLocal , MessageQueue mQueue,
 每一个线程对应一个Looper消息循环，每一个Looper消息循环对应一个MessageQueue,MessageQueue管理messages（以链表的方式）
 
 总结：
-Android设计者其实将所有的功能集中在Handler中，Handler可一定制消息和Runnable，可以发送消息，处理消息等。
+Android设计者其实将所有的功能集中在Handler中，Handler可以定制消息和Runnable，可以发送消息，处理消息等。
