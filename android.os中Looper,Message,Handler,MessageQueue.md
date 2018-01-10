@@ -4,3 +4,12 @@ Handler内部其实是依赖Looper的MessageQueue来实现消息发送功能。
 Handler中发送Runnable消息其实本质是发送Message，只是将Runnable对象和Message的成员callback关联上。
 但实现的任务效果不一样，一个是关注Runnable中的执行功能，一个关注handleMessage中处理UI线程和工作线程中的数据传递。
 
+
+Message是消息对象，但它设计为对象池的概念，但本身有没有限制用户new对象，建议使用obtain静态方法来创建Message对象。
+
+Looper中的关键对象ThreadLocal<Looper> sThreadLocal , MessageQueue mQueue,
+关键函数：prepare 准备当前线程的Looper对象，loop 不断循环取出Message。
+每一个线程对应一个Looper消息循环，每一个Looper消息循环对应一个MessageQueue,MessageQueue管理messages（以链表的方式）
+
+总结：
+Android设计者其实将所有的功能集中在Handler中，Handler可一定制消息和Runnable，可以发送消息，处理消息等。
