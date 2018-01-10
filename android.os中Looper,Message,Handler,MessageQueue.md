@@ -1,0 +1,6 @@
+Handler,Looper,MessageQueue,Message之间的关系到底是什么样的呢？
+
+Handler内部其实是依赖Looper的MessageQueue来实现消息发送功能。
+Handler中发送Runnable消息其实本质是发送Message，只是将Runnable对象和Message的成员callback关联上。
+但实现的任务效果不一样，一个是关注Runnable中的执行功能，一个关注handleMessage中处理UI线程和工作线程中的数据传递。
+
